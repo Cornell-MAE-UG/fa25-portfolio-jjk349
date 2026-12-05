@@ -10,8 +10,11 @@ layout: default
 
 {% assign techs = "" | split: "" %}
 {% for t in page.technologies %}{% assign t_s = t | strip %}{% unless t_s == "" or t_s == "N/A" %}{% assign techs = techs | push: t_s %}{% endunless %}{% endfor %}
+{% comment %} "On this page" list, built from the write-up's ## headings {% endcomment %}
+{% assign toc_parts = content | split: '<h2 id="' %}
+{% assign toc_n = toc_parts.size | minus: 1 %}
 {% assign has_aside = false %}
-{% if techs.size > 0 or page.files %}{% assign has_aside = true %}{% endif %}
+{% if techs.size > 0 or page.files or page.downloads or toc_n > 1 %}{% assign has_aside = true %}{% endif %}
 {% assign body = content | strip %}
 
 <article class="project">
@@ -21,18 +24,17 @@ layout: default
       <p class="kicker">{% if num != "" %}<span class="sec-num">{{ num }}</span>{% endif %}Coursework</p>
       <h1 class="p-title">{{ page.title }}</h1>
       {% if page.description %}<p class="p-lede">{{ page.description }}</p>{% endif %}
+      {% if page.authors %}<p class="p-authors"><span class="mini">Team</span>{{ page.authors }}</p>{% endif %}
     </div>
   </header>
-
-  {% if page.image and page.image != "" and page.show_image != false %}
-  <figure class="wrap p-art reveal">
-    <div class="p-art-frame"><img src="{{ page.image | relative_url }}" alt="{{ page.imagealt | default: page.title }}"></div>
-  </figure>
-  {% endif %}
 
   <div class="wrap p-body{% unless has_aside %} solo{% endunless %}">
     {% if has_aside %}
     <aside class="p-aside reveal">
+      {% if toc_n > 1 %}
+      <p class="mini">On this page</p>
+      <ul class="doc-links">{% for part in toc_parts offset:1 %}{% assign h_id = part | split: '"' | first %}{% assign h_title = part | split: '</h2>' | first | remove_first: h_id | remove_first: '">' | strip_html | strip %}<li><a href="#{{ h_id }}"><span>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>{{ h_title }}</a></li>{% endfor %}</ul>
+      {% endif %}
       {% if techs.size > 0 %}
       <p class="mini">Technologies</p>
       <ul class="chips">{% for t in techs %}<li>{{ t }}</li>{% endfor %}</ul>
@@ -40,6 +42,10 @@ layout: default
       {% if page.files %}
       <p class="mini">Documents</p>
       <ul class="doc-links">{% for f in page.files %}<li><a href="#doc-{{ forloop.index }}"><span>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>{{ f.title }}</a></li>{% endfor %}</ul>
+      {% endif %}
+      {% if page.downloads %}
+      <p class="mini">Downloads</p>
+      <ul class="doc-links">{% for d in page.downloads %}<li><a href="{{ d.path | relative_url }}" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>{{ d.title }}</a></li>{% endfor %}</ul>
       {% endif %}
     </aside>
     {% endif %}
