@@ -1,0 +1,21 @@
+<svg class="art-svg" data-draw aria-hidden="true" focusable="false" viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg">
+  <path class="dim" d="M70 150 H460 M170 60 V240"/>
+  <path class="ln solid" d="M170.0 98.0 L174.2 98.2 L178.0 86.5 L187.6 88.5 L186.5 100.7 L192.6 103.1 L196.3 105.1 L204.8 96.3 L212.5 102.2 L206.3 112.7 L210.7 117.6 L213.1 121.0 L224.6 116.7 L229.1 125.4 L218.8 132.2 L220.7 138.4 L221.5 142.6 L233.7 143.7 L233.9 153.4 L221.7 155.1 L220.7 161.6 L219.6 165.6 L230.1 171.9 L226.1 180.8 L214.4 177.1 L210.7 182.4 L207.9 185.6 L214.6 195.9 L207.2 202.1 L198.3 193.7 L192.6 196.9 L188.7 198.5 L190.3 210.7 L180.9 213.1 L176.5 201.6 L170.0 202.0 L165.8 201.8 L162.0 213.5 L152.4 211.5 L153.5 199.3 L147.4 196.9 L143.7 194.9 L135.2 203.7 L127.5 197.8 L133.7 187.3 L129.3 182.4 L126.9 179.0 L115.4 183.3 L110.9 174.6 L121.2 167.8 L119.3 161.6 L118.5 157.4 L106.3 156.3 L106.1 146.6 L118.3 144.9 L119.3 138.4 L120.4 134.4 L109.9 128.1 L113.9 119.2 L125.6 122.9 L129.3 117.6 L132.1 114.4 L125.4 104.1 L132.8 97.9 L141.7 106.3 L147.4 103.1 L151.3 101.5 L149.7 89.3 L159.1 86.9 L163.5 98.4 Z"/>
+  <circle class="faint" cx="170" cy="150" r="40"/>
+  <circle class="ln" cx="170" cy="150" r="16"/>
+  <g class="ln">
+    <path class="solid" d="M234 140 H300 V160 H234 Z"/>
+    <path class="solid" d="M300 128 H336 V172 H300 Z"/>
+    <path class="solid" d="M336 142 H430 V158 H336 Z"/>
+  </g>
+  <path class="faint" d="M352 142 V158 M364 142 V158 M376 142 V158 M388 142 V158 M400 142 V158 M412 142 V158"/>
+  <g class="ac">
+    <path d="M430 142 H446 V158 H430"/>
+    <path d="M300 186 V200 H336 V186"/>
+  </g>
+  <text class="lbl" x="318" y="220" text-anchor="middle">BEARING</text>
+  <text class="lbl" x="383" y="128" text-anchor="middle">SPLINE</text>
+  <text class="lbl" x="170" y="262" text-anchor="middle">GEAR</text>
+  <text class="lbl" x="446" y="40" text-anchor="end">PTO / DISSECTION</text>
+  <path class="faint" d="M326 46 H446"/>
+</svg>

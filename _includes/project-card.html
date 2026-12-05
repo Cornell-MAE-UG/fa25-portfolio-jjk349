@@ -1,0 +1,26 @@
+{% assign card = include.project %}
+{% assign card_n = include.n %}
+{% capture card_num %}{% if card_n < 10 %}0{% endif %}{{ card_n }}{% endcapture %}
+{% assign card_i = card_n | minus: 1 | modulo: 3 %}
+{% capture card_art %}{% if card.image and card.image != "" %}<img class="card-img{% if card.image_fit == 'contain' %} fit-contain{% endif %}" src="{{ card.image | relative_url }}" alt="" loading="lazy">{% else %}{% include stub-art.svg %}{% endif %}{% endcapture %}
+{% if card.status == "in-progress" %}
+<article class="card is-stub reveal" style="--i:{{ card_i }}">
+  <div class="card-art">{{ card_art }}<span class="soon"><span class="dot" aria-hidden="true"></span>In progress</span></div>
+  <div class="card-body">
+    <p class="card-meta"><span class="card-num">{{ card_num }}</span><span>Coursework</span></p>
+    <h3 class="card-title">{{ card.title }}</h3>
+    {% if card.description %}<p class="card-sum">{{ card.description }}</p>{% endif %}
+    <div class="card-foot"><span class="readout muted">Write-up coming soon</span></div>
+  </div>
+</article>
+{% else %}
+<a class="card reveal" style="--i:{{ card_i }}" href="{{ card.url | relative_url }}">
+  <div class="card-art">{{ card_art }}</div>
+  <div class="card-body">
+    <p class="card-meta"><span class="card-num">{{ card_num }}</span><span>Coursework</span></p>
+    <h3 class="card-title">{{ card.title }}</h3>
+    {% if card.description %}<p class="card-sum">{{ card.description }}</p>{% endif %}
+    <div class="card-foot card-foot-end"><span class="card-go">Read <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div>
+  </div>
+</a>
+{% endif %}

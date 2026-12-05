@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<section class="page-head">
+  <div class="wrap">
+    <a class="back" href="{{ '/' | relative_url }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg> Home</a>
+    <p class="kicker"><span class="sec-num">01</span>{{ site.projects.size }} projects</p>
+    <h1 class="page-title">Class Projects</h1>
+    <p class="p-lede">Open a project for the full write-up.</p>
+  </div>
+</section>
+<section class="section-last">
+  <div class="wrap">
+    {% include project-grid.html %}
+  </div>
+</section>

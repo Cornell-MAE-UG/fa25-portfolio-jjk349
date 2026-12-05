@@ -4,5 +4,8 @@ title: Torque Wrench Design
 description: Designed a torque wrench to withstand static loading, cracks, and fatigue.
 technologies: 
 image: /assets/images/torquewrench.png
+imagealt: CAD render of the torque wrench
+files:
+  - title: Project Report
+    path: /assets/files/MaterialsProject.pdf
 ---
-<iframe src="{{ '/assets/files/MaterialsProject.pdf' | relative_url }}" width="100%" height="800"></iframe>

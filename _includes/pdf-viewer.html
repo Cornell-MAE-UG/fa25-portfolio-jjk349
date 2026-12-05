@@ -1,0 +1,18 @@
+{% comment %}
+  Inline PDF viewer. Include it with path="/assets/files/report.pdf" title="Report".
+  Phones and browsers without a built-in PDF viewer get Open / Download buttons instead.
+{% endcomment %}
+{% assign pdf_url = include.path | relative_url %}
+<div class="doc-frame" data-pdf>
+  <object data="{{ pdf_url }}#view=FitH&amp;navpanes=0" type="application/pdf" aria-label="{{ include.title | escape }}">
+    <p>Your browser can&rsquo;t show the PDF here. <a href="{{ pdf_url }}" download>Download it instead.</a></p>
+  </object>
+  <div class="doc-fallback">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7l-4-4Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>
+    <p><strong>{{ include.title }}</strong><br>PDF document.</p>
+    <div class="actions">
+      <a class="btn btn-solid" href="{{ pdf_url }}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg> Open PDF</a>
+      <a class="btn btn-outline" href="{{ pdf_url }}" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> Download</a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,18 @@
+---
+layout: default
+---
+{% assign pdf_url = page.pdf | relative_url %}
+<section class="page-head">
+  <div class="wrap">
+    <a class="back" href="{{ '/' | relative_url }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg> Home</a>
+    <p class="kicker">Curriculum Vitae</p>
+    <h1 class="page-title">{{ site.name }}</h1>
+    <div class="actions">
+      <a class="btn btn-solid" href="{{ pdf_url }}" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> Download PDF</a>
+      <a class="btn btn-outline" href="{{ pdf_url }}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg> Open in new tab</a>
+    </div>
+  </div>
+</section>
+<section class="wrap resume-view">
+  {% include pdf-viewer.html path=page.pdf title="CV" %}
+</section>

@@ -1,7 +1,8 @@
 ---
 layout: project
 title: Fluid-Mechanical Dissection
-description: Dissection of something.
+description: Taking apart a power takeoff.
+status: in-progress
 technologies: 
 image: 
 ---

@@ -4,6 +4,8 @@ title: Mechanism
 description: Class project, Homework 12
 technologies: [Art]
 image: /assets/images/pic.png
+image_fit: contain
+show_image: false
 ---
 
 I took on the challenge of designing a mechanism to lift a heavy weight as far as possible. The goal of this project was to design a mechanism with limited space and materials to lift the most amount of weight, the greatest distance: here are the constraints that governed my design:

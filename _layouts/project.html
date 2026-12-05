@@ -1,15 +1,74 @@
 ---
 layout: default
 ---
+{% comment %} Same order as the cards: finished projects, in collection order. {% endcomment %}
+{% assign full = site.projects | where_exp: "item", "item.status != 'in-progress'" %}
+{% assign idx = nil %}
+{% for item in full %}{% if item.url == page.url %}{% assign idx = forloop.index0 %}{% endif %}{% endfor %}
+{% assign num = "" %}
+{% if idx %}{% assign num_n = idx | plus: 1 %}{% capture num %}{% if num_n < 10 %}0{% endif %}{{ num_n }}{% endcapture %}{% endif %}
 
-<h1>{{ page.title }}</h1>
+{% assign techs = "" | split: "" %}
+{% for t in page.technologies %}{% assign t_s = t | strip %}{% unless t_s == "" or t_s == "N/A" %}{% assign techs = techs | push: t_s %}{% endunless %}{% endfor %}
+{% assign has_aside = false %}
+{% if techs.size > 0 or page.files %}{% assign has_aside = true %}{% endif %}
+{% assign body = content | strip %}
 
-<p><img src="{{ page.image | relative_url }}" alt="{{ page.imagealt }}" class="project-image" /></p>
+<article class="project">
+  <header class="p-hero">
+    <div class="wrap">
+      <a class="back" href="{{ '/#work' | relative_url }}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6"/></svg> All projects</a>
+      <p class="kicker">{% if num != "" %}<span class="sec-num">{{ num }}</span>{% endif %}Coursework</p>
+      <h1 class="p-title">{{ page.title }}</h1>
+      {% if page.description %}<p class="p-lede">{{ page.description }}</p>{% endif %}
+    </div>
+  </header>
 
+  {% if page.image and page.image != "" and page.show_image != false %}
+  <figure class="wrap p-art reveal">
+    <div class="p-art-frame"><img src="{{ page.image | relative_url }}" alt="{{ page.imagealt | default: page.title }}"></div>
+  </figure>
+  {% endif %}
+
+  <div class="wrap p-body{% unless has_aside %} solo{% endunless %}">
+    {% if has_aside %}
+    <aside class="p-aside reveal">
+      {% if techs.size > 0 %}
+      <p class="mini">Technologies</p>
+      <ul class="chips">{% for t in techs %}<li>{{ t }}</li>{% endfor %}</ul>
+      {% endif %}
+      {% if page.files %}
+      <p class="mini">Documents</p>
+      <ul class="doc-links">{% for f in page.files %}<li><a href="#doc-{{ forloop.index }}"><span>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>{{ f.title }}</a></li>{% endfor %}</ul>
+      {% endif %}
+    </aside>
+    {% endif %}
+    <div class="p-content">
+      {% if body != "" %}
+      <div class="p-prose">
 {{ content }}
+      </div>
+      {% endif %}
+      {% for f in page.files %}
+      <section class="p-section p-doc" id="doc-{{ forloop.index }}">
+        <h2>{{ f.title }}</h2>
+        <div class="actions">
+          <a class="btn btn-sm btn-solid" href="{{ f.path | relative_url }}" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> Download PDF</a>
+          <a class="btn btn-sm btn-outline" href="{{ f.path | relative_url }}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg> Open in new tab</a>
+        </div>
+        {% include pdf-viewer.html path=f.path title=f.title %}
+      </section>
+      {% endfor %}
+    </div>
+  </div>
 
-<p><strong>Technologies Used</strong>: {{ page.technologies | join: ", " }}</p>
-
-<a href={{ "/projects/" | relative_url }} class="back-arrow">
-    <i class="bi bi-arrow-left-circle-fill"></i> Back to Projects
-</a>
+  {% if idx %}
+  {% assign last_i = full.size | minus: 1 %}
+  <nav class="wrap p-nav" aria-label="More projects">
+    {% if idx > 0 %}{% assign prev_i = idx | minus: 1 %}{% assign prv = full[prev_i] %}<a class="prev" href="{{ prv.url | relative_url }}"><small>&larr; Previous</small><strong>{{ prv.title }}</strong></a>{% else %}<span></span>{% endif %}
+    {% if idx < last_i %}{% assign next_i = idx | plus: 1 %}{% assign nxt = full[next_i] %}<a class="next" href="{{ nxt.url | relative_url }}"><small>Next &rarr;</small><strong>{{ nxt.title }}</strong></a>{% endif %}
+  </nav>
+  {% else %}
+  <div class="section-last"></div>
+  {% endif %}
+</article>

@@ -1,0 +1,38 @@
+---
+layout: default
+---
+{% assign name_parts = site.name | split: " " %}
+<section class="hero" id="about" aria-labelledby="hero-name">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        {% if page.eyebrow %}<p class="eyebrow"><span class="dot" aria-hidden="true"></span>{{ page.eyebrow }}</p>{% endif %}
+        <h1 id="hero-name" class="hero-name"><span class="line"><span>{{ name_parts | first }}</span></span>{% if name_parts.size > 1 %}<span class="line"><span>{{ name_parts | last }}</span></span>{% endif %}</h1>
+        <div class="hero-about">
+{{ content }}
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-solid" href="#work">See my projects <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-outline" href="{{ '/cv/' | relative_url }}">View CV <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7l-4-4Z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></a>
+        </div>
+      </div>
+      {% if page.photo %}
+      <figure class="framed hero-photo">
+        <div class="photo-frame"><img src="{{ page.photo | relative_url }}" alt="Portrait of {{ site.name }}" width="693" height="1145" fetchpriority="high"></div>
+      </figure>
+      {% endif %}
+    </div>
+  </div>
+</section>
+<section class="section section-last" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <header class="sec-head reveal">
+      <div class="sec-titles">
+        <p class="kicker"><span class="sec-num">01</span>{{ site.projects.size }} projects</p>
+        <h2 id="work-h" class="sec-title">Class Projects</h2>
+      </div>
+      <p class="sec-intro">Open a project for the full write-up.</p>
+    </header>
+    {% include project-grid.html %}
+  </div>
+</section>
