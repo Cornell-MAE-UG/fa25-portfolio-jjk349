@@ -835,6 +835,38 @@ a.card:hover .card-art .card-img { transform: scale(1.035); }
   background: var(--surface);
 }
 .p-content p:has(> img) { max-width: none; } /* let figures use the full column, not the text measure */
+.p-content figure { margin: 6px 0 26px; }
+.p-content figure img { margin: 0; }
+.p-content figcaption {
+  margin-top: 10px;
+  font-family: var(--f-mono); font-size: 12.5px; line-height: 1.5; color: var(--fg-3);
+}
+.p-content .gallery figure { margin: 0; }
+
+/* Tables */
+.p-content table {
+  width: 100%;
+  margin: 8px 0 28px;
+  border-collapse: collapse;
+  font-size: 15px; line-height: 1.5;
+}
+.p-content th, .p-content td {
+  padding: 11px 14px 11px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left; vertical-align: top;
+}
+.p-content thead th {
+  padding-top: 0;
+  border-bottom-color: var(--fg-3);
+  font-family: var(--f-mono); font-size: 11.5px; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3);
+}
+.p-content td { color: var(--fg-2); }
+.p-content td:first-child { color: var(--fg); }
+
+/* Equations (KaTeX) */
+.p-content .katex { font-size: 1.08em; }
+.p-content .katex-display { margin: 18px 0 22px; padding: 2px 0; overflow-x: auto; overflow-y: hidden; }
 .p-content img.narrow { max-width: min(100%, 560px); }
 /* Image rows. Set --cols to the images' width/height ratios to give them equal heights. */
 .p-content .gallery { grid-template-columns: var(--cols, repeat(2, minmax(0, 1fr))); margin: 6px 0 16px; align-items: start; }
@@ -885,4 +917,6 @@ a.card:hover .card-art .card-img { transform: scale(1.035); }
   .p-content ul:not([class]), .p-content ol { font-size: 16.5px; }
   .p-doc > .actions { display: none; }
   .p-content .gallery { grid-template-columns: minmax(0, 1fr); }
+  .p-content table { display: block; overflow-x: auto; font-size: 14px; }
+  .p-content th, .p-content td { min-width: 120px; }
 }
