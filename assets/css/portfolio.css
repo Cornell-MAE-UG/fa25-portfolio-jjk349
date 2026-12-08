@@ -866,6 +866,7 @@ a.card:hover .card-art .card-img { transform: scale(1.035); }
 
 /* Equations (KaTeX) */
 .p-content .katex { font-size: 1.08em; }
+.katex svg { max-width: none; } /* the site-wide img/svg reset collapses KaTeX's vector arrows and other accents */
 .p-content .katex-display { margin: 18px 0 22px; padding: 2px 0; overflow-x: auto; overflow-y: hidden; }
 .p-content img.narrow { max-width: min(100%, 560px); }
 /* Image rows. Set --cols to the images' width/height ratios to give them equal heights. */
