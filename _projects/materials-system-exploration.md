@@ -17,12 +17,12 @@ We decided to study how a hot air balloon works. We plan to study how different 
 
 ### Students and roles
 
-| Student | Task / role | Portfolio |
-|---|---|---|
-| Dani Cheng | Investigating the steady state behavior and response of the system depending on the input given. | [Dani's portfolio](https://cornell-mae-ug.github.io/fa26-portfolio-dcheng993/projects/2026-systems-final-groupwork/) |
-| Raina Abdul Kader | Researching the overall physics behind the system and how that leads to the ODEs of a hot air balloon. | [Raina's portfolio](https://cornell-mae-ug.github.io/fa25-portfolio-ra678-a11y/projects/2026-system-dynamics-group-work/) |
-| James Kurtis | Creating a block diagram of the system based on an ODE created from the physics of the system. This will result in a Simulink model of the system. | This page |
-| Aryaman Roongta | Looking into the difference between approaching the system as an open vs closed loop. | |
+| Student | Task / role |
+|---|---|
+| Dani Cheng | Investigating the steady state behavior and response of the system depending on the input given. |
+| Raina Abdul Kader | Researching the overall physics behind the system and how that leads to the ODEs of a hot air balloon. |
+| James Kurtis | Creating a block diagram of the system based on an ODE created from the physics of the system. This will result in a Simulink model of the system. |
+| Aryaman Roongta | Looking into the difference between approaching the system as an open vs closed loop. |
 
 ### MAE 3260 concepts or skills used in this group work
 
